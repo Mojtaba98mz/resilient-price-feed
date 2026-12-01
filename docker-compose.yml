@@ -1,0 +1,20 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # Two fake upstream price APIs, so the service can be run and broken locally.
+  # Stop one of them (docker compose stop primary-provider) and watch the fallback and the breaker.
+  primary-provider:
+    image: wiremock/wiremock:3.9.1
+    ports:
+      - "9001:8080"
+    volumes:
+      - ./local/primary:/home/wiremock
+  secondary-provider:
+    image: wiremock/wiremock:3.9.1
+    ports:
+      - "9002:8080"
+    volumes:
+      - ./local/secondary:/home/wiremock

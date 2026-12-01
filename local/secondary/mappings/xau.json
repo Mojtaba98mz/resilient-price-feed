@@ -1,0 +1,9 @@
+{
+  "request": { "method": "GET", "urlPathPattern": "/v1/spot/(XAU|XAG)" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "metal": "XAU", "price": 2651.10, "currency": "USD", "timestamp": "{{now}}" },
+    "transformers": ["response-template"]
+  }
+}
